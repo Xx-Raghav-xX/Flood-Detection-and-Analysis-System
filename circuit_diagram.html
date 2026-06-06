@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Detection System — Circuit Diagram</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff;
+            color: #222;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        svg { display: block; max-width: 900px; width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+
+<svg viewBox="0 0 880 620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+
+    <!-- Title -->
+    <text x="440" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">Flood Detection System — Circuit Diagram</text>
+    <text x="440" y="50" text-anchor="middle" font-size="11" fill="#666">ESP8266 NodeMCU  +  HC-SR04  +  LM35</text>
+
+    <!-- ============================================================ -->
+    <!--                     ESP8266 NodeMCU                          -->
+    <!-- ============================================================ -->
+    <g transform="translate(310,110)">
+        <!-- Board outline -->
+        <rect x="0" y="0" width="160" height="300" rx="6" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+        <!-- USB plug -->
+        <rect x="55" y="-10" width="50" height="16" rx="3" fill="#ddd" stroke="#333" stroke-width="1.5"/>
+        <text x="80" y="2" text-anchor="middle" font-size="7" fill="#555">USB</text>
+        <!-- Label -->
+        <text x="80" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">NodeMCU</text>
+        <text x="80" y="56" text-anchor="middle" font-size="10" fill="#555">ESP8266</text>
+
+        <!-- Chip -->
+        <rect x="40" y="68" width="80" height="40" rx="3" fill="#e0e0e0" stroke="#999" stroke-width="1"/>
+        <text x="80" y="91" text-anchor="middle" font-size="8" fill="#444">ESP8266 SoC</text>
+
+        <!-- ---- LEFT PINS ---- -->
+        <!-- 3V3 -->
+        <rect x="-8" y="130" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="-18" y="139" text-anchor="end" font-size="9" font-weight="bold" fill="#d32f2f">3V3</text>
+        <!-- GND left -->
+        <rect x="-8" y="155" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="-18" y="164" text-anchor="end" font-size="9" font-weight="bold" fill="#555">GND</text>
+        <!-- D5 -->
+        <rect x="-8" y="185" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="-18" y="194" text-anchor="end" font-size="9" font-weight="bold" fill="#1565c0">D5</text>
+        <!-- D7 -->
+        <rect x="-8" y="215" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="-18" y="224" text-anchor="end" font-size="9" font-weight="bold" fill="#2e7d32">D7</text>
+
+        <!-- ---- RIGHT PINS ---- -->
+        <!-- Vin -->
+        <rect x="152" y="130" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="178" y="139" font-size="9" font-weight="bold" fill="#d32f2f">Vin</text>
+        <!-- GND right -->
+        <rect x="152" y="155" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="178" y="164" font-size="9" font-weight="bold" fill="#555">GND</text>
+        <!-- A0 -->
+        <rect x="152" y="185" width="16" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+        <text x="178" y="194" font-size="9" font-weight="bold" fill="#e65100">A0</text>
+    </g>
+
+
+    <!-- ============================================================ -->
+    <!--                  HC-SR04 Ultrasonic Sensor                   -->
+    <!-- ============================================================ -->
+    <g transform="translate(30,140)">
+        <!-- Board -->
+        <rect x="0" y="0" width="160" height="80" rx="5" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+        <!-- Transducers -->
+        <circle cx="45" cy="32" r="18" fill="#eee" stroke="#333" stroke-width="1.5"/>
+        <circle cx="45" cy="32" r="12" fill="#ddd" stroke="#999" stroke-width="0.8"/>
+        <circle cx="115" cy="32" r="18" fill="#eee" stroke="#333" stroke-width="1.5"/>
+        <circle cx="115" cy="32" r="12" fill="#ddd" stroke="#999" stroke-width="0.8"/>
+        <!-- Label -->
+        <text x="80" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">HC-SR04</text>
+
+        <!-- Pins -->
+        <rect x="20" y="80" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="24" y="104" text-anchor="middle" font-size="7" font-weight="bold" fill="#d32f2f">VCC</text>
+        <rect x="52" y="80" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="56" y="104" text-anchor="middle" font-size="7" font-weight="bold" fill="#1565c0">TRIG</text>
+        <rect x="92" y="80" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="96" y="104" text-anchor="middle" font-size="7" font-weight="bold" fill="#2e7d32">ECHO</text>
+        <rect x="130" y="80" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="134" y="104" text-anchor="middle" font-size="7" font-weight="bold" fill="#555">GND</text>
+    </g>
+
+
+    <!-- ============================================================ -->
+    <!--                   LM35 Temperature Sensor                    -->
+    <!-- ============================================================ -->
+    <g transform="translate(680,140)">
+        <!-- TO-92 body -->
+        <path d="M 0,70 L 0,20 Q 0,0 55,0 Q 110,0 110,20 L 110,70 Z" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+        <!-- Label -->
+        <text x="55" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">LM35</text>
+        <text x="55" y="52" text-anchor="middle" font-size="9" fill="#555">Temp Sensor</text>
+
+        <!-- Pins -->
+        <rect x="15" y="70" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="19" y="94" text-anchor="middle" font-size="7" font-weight="bold" fill="#d32f2f">VCC</text>
+        <rect x="51" y="70" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="55" y="94" text-anchor="middle" font-size="7" font-weight="bold" fill="#e65100">OUT</text>
+        <rect x="87" y="70" width="8" height="12" rx="1" fill="#ccc" stroke="#333" stroke-width="1"/>
+        <text x="91" y="94" text-anchor="middle" font-size="7" font-weight="bold" fill="#555">GND</text>
+    </g>
+
+
+    <!-- ============================================================ -->
+    <!--           WIRES — HC-SR04 to ESP8266 (LEFT SIDE)             -->
+    <!-- ============================================================ -->
+
+    <!-- VCC (Red) : HC-SR04 VCC → ESP8266 3V3 -->
+    <line x1="54" y1="232" x2="54" y2="250" stroke="#d32f2f" stroke-width="2.2"/>
+    <line x1="54" y1="250" x2="302" y2="250" stroke="#d32f2f" stroke-width="2.2"/>
+    <line x1="302" y1="250" x2="302" y2="245" stroke="#d32f2f" stroke-width="2.2"/>
+    <circle cx="54" cy="232" r="3" fill="#d32f2f"/>
+    <circle cx="302" cy="245" r="3" fill="#d32f2f"/>
+
+    <!-- TRIG (Blue) : HC-SR04 TRIG → ESP8266 D5 -->
+    <line x1="86" y1="232" x2="86" y2="270" stroke="#1565c0" stroke-width="2.2"/>
+    <line x1="86" y1="270" x2="302" y2="270" stroke="#1565c0" stroke-width="2.2"/>
+    <line x1="302" y1="270" x2="302" y2="300" stroke="#1565c0" stroke-width="2.2"/>
+    <circle cx="86" cy="232" r="3" fill="#1565c0"/>
+    <circle cx="302" cy="300" r="3" fill="#1565c0"/>
+
+    <!-- ECHO (Green) : HC-SR04 ECHO → ESP8266 D7 -->
+    <line x1="126" y1="232" x2="126" y2="290" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="126" y1="290" x2="260" y2="290" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="260" y1="290" x2="260" y2="330" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="260" y1="330" x2="302" y2="330" stroke="#2e7d32" stroke-width="2.2"/>
+    <circle cx="126" cy="232" r="3" fill="#2e7d32"/>
+    <circle cx="302" cy="330" r="3" fill="#2e7d32"/>
+
+    <!-- GND (Black) : HC-SR04 GND → ESP8266 GND -->
+    <line x1="164" y1="232" x2="164" y2="310" stroke="#444" stroke-width="2.2"/>
+    <line x1="164" y1="310" x2="240" y2="310" stroke="#444" stroke-width="2.2"/>
+    <line x1="240" y1="310" x2="240" y2="265" stroke="#444" stroke-width="2.2"/>
+    <line x1="240" y1="265" x2="302" y2="265" stroke="#444" stroke-width="2.2"/>
+    <circle cx="164" cy="232" r="3" fill="#444"/>
+    <circle cx="302" cy="265" r="3" fill="#444"/>
+
+
+    <!-- ============================================================ -->
+    <!--           WIRES — LM35 to ESP8266 (RIGHT SIDE)               -->
+    <!-- ============================================================ -->
+
+    <!-- VCC (Red) : LM35 VCC → ESP8266 Vin -->
+    <line x1="699" y1="222" x2="699" y2="250" stroke="#d32f2f" stroke-width="2.2"/>
+    <line x1="699" y1="250" x2="478" y2="250" stroke="#d32f2f" stroke-width="2.2"/>
+    <line x1="478" y1="250" x2="478" y2="245" stroke="#d32f2f" stroke-width="2.2"/>
+    <circle cx="699" cy="222" r="3" fill="#d32f2f"/>
+    <circle cx="478" cy="245" r="3" fill="#d32f2f"/>
+
+    <!-- OUT (Orange) : LM35 OUT → ESP8266 A0 -->
+    <line x1="735" y1="222" x2="735" y2="270" stroke="#e65100" stroke-width="2.2"/>
+    <line x1="735" y1="270" x2="520" y2="270" stroke="#e65100" stroke-width="2.2"/>
+    <line x1="520" y1="270" x2="520" y2="300" stroke="#e65100" stroke-width="2.2"/>
+    <line x1="520" y1="300" x2="478" y2="300" stroke="#e65100" stroke-width="2.2"/>
+    <circle cx="735" cy="222" r="3" fill="#e65100"/>
+    <circle cx="478" cy="300" r="3" fill="#e65100"/>
+
+    <!-- GND (Black) : LM35 GND → ESP8266 GND -->
+    <line x1="771" y1="222" x2="771" y2="290" stroke="#444" stroke-width="2.2"/>
+    <line x1="771" y1="290" x2="540" y2="290" stroke="#444" stroke-width="2.2"/>
+    <line x1="540" y1="290" x2="540" y2="265" stroke="#444" stroke-width="2.2"/>
+    <line x1="540" y1="265" x2="478" y2="265" stroke="#444" stroke-width="2.2"/>
+    <circle cx="771" cy="222" r="3" fill="#444"/>
+    <circle cx="478" cy="265" r="3" fill="#444"/>
+
+
+    <!-- ============================================================ -->
+    <!--                  WIRE LABELS (on paths)                      -->
+    <!-- ============================================================ -->
+    <g font-size="8" font-weight="bold">
+        <!-- HC-SR04 labels -->
+        <text x="160" y="247" fill="#d32f2f">VCC → 3V3</text>
+        <text x="160" y="267" fill="#1565c0">TRIG → D5</text>
+        <text x="155" y="287" fill="#2e7d32">ECHO → D7</text>
+        <text x="176" y="307" fill="#444">GND → GND</text>
+
+        <!-- LM35 labels -->
+        <text x="555" y="247" fill="#d32f2f">VCC → Vin</text>
+        <text x="560" y="267" fill="#e65100">OUT → A0</text>
+        <text x="575" y="287" fill="#444">GND → GND</text>
+    </g>
+
+
+    <!-- ============================================================ -->
+    <!--                        LEGEND                                -->
+    <!-- ============================================================ -->
+    <g transform="translate(30,480)">
+        <rect x="0" y="0" width="820" height="120" rx="6" fill="#fafafa" stroke="#ddd" stroke-width="1.5"/>
+        <text x="20" y="24" font-size="12" font-weight="bold" fill="#333">Wire Color Legend</text>
+
+        <!-- Red -->
+        <line x1="20" y1="45" x2="50" y2="45" stroke="#d32f2f" stroke-width="3"/>
+        <text x="58" y="49" font-size="10" fill="#333">Red — Power (VCC / 3V3 / Vin)</text>
+
+        <!-- Black -->
+        <line x1="20" y1="65" x2="50" y2="65" stroke="#444" stroke-width="3"/>
+        <text x="58" y="69" font-size="10" fill="#333">Black — Ground (GND)</text>
+
+        <!-- Blue -->
+        <line x1="20" y1="85" x2="50" y2="85" stroke="#1565c0" stroke-width="3"/>
+        <text x="58" y="89" font-size="10" fill="#333">Blue — Trigger Signal (TRIG → D5)</text>
+
+        <!-- Green -->
+        <line x1="20" y1="105" x2="50" y2="105" stroke="#2e7d32" stroke-width="3"/>
+        <text x="58" y="109" font-size="10" fill="#333">Green — Echo Signal (ECHO → D7)</text>
+
+        <!-- Orange -->
+        <line x1="380" y1="45" x2="410" y2="45" stroke="#e65100" stroke-width="3"/>
+        <text x="418" y="49" font-size="10" fill="#333">Orange — Analog Output (OUT → A0)</text>
+
+        <!-- Components -->
+        <text x="380" y="74" font-size="11" font-weight="bold" fill="#333">Components</text>
+        <text x="380" y="92" font-size="10" fill="#555">• NodeMCU ESP8266 × 1</text>
+        <text x="380" y="106" font-size="10" fill="#555">• HC-SR04 Ultrasonic Sensor × 1</text>
+        <text x="580" y="92" font-size="10" fill="#555">• LM35 Temperature Sensor × 1</text>
+        <text x="580" y="106" font-size="10" fill="#555">• Jumper Wires × 7</text>
+    </g>
+
+    <!-- Author -->
+    <text x="840" y="615" text-anchor="end" font-size="9" fill="#aaa">By Raghav Chhabra</text>
+
+</svg>
+
+</body>
+</html>

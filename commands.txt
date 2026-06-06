@@ -1,0 +1,4 @@
+1. Run Arduino IDE
+2. Run python app.py
+3. Run python live_logger.py
+4. Run ngrok http 5000
